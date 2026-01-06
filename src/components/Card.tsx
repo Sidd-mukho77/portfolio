@@ -6,7 +6,9 @@ Command: npx gltfjsx@6.5.3 public/models/card.glb -o src/components/Card.tsx --t
 import * as THREE from 'three'
 import React from 'react'
 import { useGLTF } from '@react-three/drei'
-import { GLTF } from 'three-stdlib'
+import type { GLTF } from 'three-stdlib'
+
+type GLTFAction = THREE.AnimationClip
 
 type GLTFResult = GLTF & {
   nodes: {
@@ -21,8 +23,8 @@ type GLTFResult = GLTF & {
   animations: GLTFAction[]
 }
 
-export function Model(props: JSX.IntrinsicElements['group']) {
-  const { nodes, materials } = useGLTF('/models/card.glb') as GLTFResult
+export function Model(props: React.JSX.IntrinsicElements['group']) {
+  const { nodes, materials } = useGLTF('/models/card.glb') as unknown as GLTFResult
   return (
     <group {...props} dispose={null}>
       <mesh geometry={nodes.card.geometry} material={materials.base} position={[-0.174, -0.031, 0.437]} />

@@ -17,6 +17,7 @@ interface TextPressureProps {
   className?: string;
   minWeight?: number;
   maxWeight?: number;
+  minFontSize?: number;
 }
 
 const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => {
@@ -31,7 +32,7 @@ const getAttr = (distance: number, maxDist: number, minVal: number, maxVal: numb
 };
 
 const debounce = (func: (...args: any[]) => void, delay: number) => {
-  let timeoutId: NodeJS.Timeout;
+  let timeoutId: ReturnType<typeof setTimeout>;
   return (...args: any[]) => {
     clearTimeout(timeoutId);
     timeoutId = setTimeout(() => {
