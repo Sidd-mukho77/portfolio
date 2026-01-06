@@ -1,0 +1,16 @@
+.glass-surface {
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+.glass-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass-background, rgba(255, 255, 255, 0.1));
+    backdrop-filter: var(--glass-backdrop-filter, blur(10px));
+    border-radius: inherit;
+    pointer-events: none;
+}

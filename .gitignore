@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build logs
+build_log*.txt
+
+# Session files
+SESSION_PROGRESS.md
+
+# MCP scripts
+update_mcp*.js
+update_mcp*.cjs
+
+# Old resumes (keep only latest)
+public/assets/resume.pdf
+public/assets/Shibendu_CV_2025 (10).pdf
+
+# IDE
+.kiro/
+
+# Large media (if already in assets, skip)
+*.mp4
+!public/assets/background.mp4
